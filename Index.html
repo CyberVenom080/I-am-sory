@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container { z-index: 10; padding: 20px; width: 90%; max-width: 500px; }
+
+        .message-box h1 { color: #be123c; font-size: 2.5rem; margin: 0; }
+        .message-box h2 { color: #e11d48; font-size: 1.2rem; margin-top: 10px; }
+
+        .btn {
+            background-color: #fb7185;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(225, 29, 72, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .particle {
+            position: absolute;
+            bottom: -100px;
+            pointer-events: none;
+            z-index: 5;
+            animation: fountain 3s ease-out forwards;
+        }
+
+        @keyframes fountain {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+            40% { transform: translateY(-90vh) translateX(var(--x-move)) rotate(var(--rotation)); opacity: 1; }
+            100% { transform: translateY(10vh) translateX(calc(var(--x-move) * 1.5)) rotate(calc(var(--rotation) * 2)); opacity: 0; }
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="text-area" class="message-box">
+            <h1 id="main-text">Hey Beautiful...</h1>
+            <h2 id="sub-text">I have something to say</h2>
+        </div>
+        <button id="action-btn" class="btn" onclick="nextStep()">Click Here ❤️</button>
+    </div>
+
+    <script>
+        let clickCount = 0;
+
+        // --- UPDATE YOUR IMAGES HERE FOR EACH CLICK ---
+        const imagesStep1 = ['sorry1.jpg', 'sorry2.jpg']; // Images for "I'm Sorry"
+        const imagesStep2 = ['miss1.jpg', 'miss2.jpg'];   // Images for "I Miss You"
+        const imagesStep3 = ['love1.jpg', 'love2.jpg'];   // Images for "I Love You"
+        const imagesStep4 = ['us1.jpg', 'us2.jpg'];       // Images for "Maaf Kardo"
+
+        function nextStep() {
+            clickCount++;
+            const mainText = document.getElementById('main-text');
+            const subText = document.getElementById('sub-text');
+            const btn = document.getElementById('action-btn');
+            const textArea = document.getElementById('text-area');
+
+            textArea.classList.remove('fade-in');
+            void textArea.offsetWidth; 
+            textArea.classList.add('fade-in');
+
+            switch(clickCount) {
+                case 1:
+                    mainText.innerText = "I AM SO SORRY! 😭";
+                    subText.innerText = "I never wanted to hurt you.";
+                    btn.innerText = "Click Once Again...";
+                    createFountain(['😭', '🙏', '💔'], imagesStep1, 40);
+                    break;
+                case 2:
+                    mainText.innerText = "I REALLY MISS YOU 🥺";
+                    subText.innerText = "Everything feels empty without you.";
+                    btn.innerText = "One More Time...";
+                    createFountain(['✨', '⭐', '☁️'], imagesStep2, 40);
+                    break;
+                case 3:
+                    mainText.innerText = "I LOVE YOU SO MUCHHH! 💖";
+                    subText.innerText = "Forever and Always.";
+                    btn.innerText = "Last One...";
+                    createFountain(['❤️', '💖', '💘'], imagesStep3, 50);
+                    break;
+                case 4:
+                    mainText.innerText = "MUJHE MAAF KARDO... 🌹";
+                    subText.innerText = "Please? ❤️";
+                    btn.style.display = 'none'; 
+                    createFountain(['🌹', '🌸', '✨'], imagesStep4, 80);
+                    break;
+            }
+        }
+
+        function createFountain(emojis, stepImages, count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const isImage = Math.random() > 0.7; // 30% images, 70% emojis
+                    const el = document.createElement(isImage ? 'img' : 'div');
+                    
+                    if (isImage && stepImages.length > 0) {
+                        el.src = stepImages[Math.floor(Math.random() * stepImages.length)];
+                        el.style.width = "120px";
+                        el.style.height = "120px";
+                        el.style.objectFit = "cover";
+                        el.style.borderRadius = "10px";
+                        el.style.border = "3px solid white";
+                    } else {
+                        el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                        el.style.fontSize = "2.5rem";
+                    }
+
+                    el.className = 'particle';
+                    const xMove = (Math.random() - 0.5) * (window.innerWidth > 600 ? 800 : 400); 
+                    const rotation = (Math.random() - 0.5) * 1000;
+                    
+                    el.style.setProperty('--x-move', `${xMove}px`);
+                    el.style.setProperty('--rotation', `${rotation}deg`);
+                    el.style.left = '50%';
+
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3000);
+                }, i * 40); 
+            }
+        }
+    </script>
+</body>
+</html>
